@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue';
 
 const routes = [
   { path: '/', name: 'home', component: HomeView, meta: { title: 'Overview' } },
+  { path: '/students', name: 'students', component: () => import('@/views/StudentsView.vue'), meta: { title: 'Students' } },
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue'), meta: { title: 'Page not found' } },
 ];
 
