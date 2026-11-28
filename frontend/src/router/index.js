@@ -1,0 +1,19 @@
+import { createRouter, createWebHistory } from 'vue-router';
+import HomeView from '@/views/HomeView.vue';
+
+const routes = [
+  { path: '/', name: 'home', component: HomeView, meta: { title: 'Overview' } },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue'), meta: { title: 'Page not found' } },
+];
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+  scrollBehavior: () => ({ top: 0 }),
+});
+
+router.afterEach((to) => {
+  document.title = `${to.meta.title ?? 'Home'} · Student Enrollment`;
+});
+
+export default router;
